@@ -5,14 +5,14 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { calculateZakat } from "@/lib/zakat";
 
 const DashboardZakat = () => {
   const [assets, setAssets] = useState({ cash: "", gold: "", silver: "", investments: "", property: "" });
   const [zakat, setZakat] = useState<number | null>(null);
 
-  const calculateZakat = () => {
-    const total = Object.values(assets).reduce((sum, val) => sum + (parseFloat(val) || 0), 0);
-    setZakat(total * 0.025);
+  const handleCalculate = () => {
+    setZakat(calculateZakat(Object.values(assets)));
   };
 
   return (
@@ -37,7 +37,7 @@ const DashboardZakat = () => {
                 </div>
               </div>
             ))}
-            <Button onClick={calculateZakat} className="w-full">Calculate Zakat</Button>
+            <Button onClick={handleCalculate} className="w-full">Calculate Zakat</Button>
           </CardContent>
         </Card>
         <Card className="border-0 shadow-card gradient-primary">

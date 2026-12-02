@@ -67,10 +67,10 @@ const Auth = () => {
           description: "Welcome to AmanahMasjid. You can now access the dashboard.",
         });
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       toast({
         title: "Error",
-        description: error.message || "An error occurred",
+        description: error instanceof Error && error.message ? error.message : "An error occurred",
         variant: "destructive",
       });
     } finally {
