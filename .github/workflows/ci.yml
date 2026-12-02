@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  periksa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      # Build hanya memastikan kode terkompilasi. VITE_SUPABASE_* sengaja tidak
+      # diisi di CI; Vite menyisipkannya saat build, jadi hasil ini tidak untuk deploy.
+      - run: npm run build
